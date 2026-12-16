@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>最后防线</title>
+<script>
+  window.__laststandStop = false;
+  if (location.protocol === 'file:') {
+    var __serverUrl = 'http://localhost:8090/index.html';
+    function __showServerHint() {
+      if (!document.body) {
+        document.addEventListener('DOMContentLoaded', __showServerHint);
+        return;
+      }
+      window.__laststandStop = true;
+      document.body.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#111;color:#fff;font:20px Microsoft YaHei,sans-serif;text-align:center;box-sizing:border-box;padding:24px;">' +
+        '<div><h2 style="margin:0 0 18px 0;">本地服务器未启动</h2>' +
+        '<p style="line-height:1.8;color:#ccc;">请先双击「启动游戏.bat」，让游戏以和 BAT 相同的 localhost 环境运行。<br>直接双击 HTML 无法从浏览器内部启动 Node 本地服务器。</p>' +
+        '</div></div>';
+    }
+    fetch(__serverUrl, { mode: 'no-cors', cache: 'no-store' })
+      .then(function () { location.replace(__serverUrl); })
+      .catch(__showServerHint);
+  }
+</script>
+<script src="libs/createjs.min.js"></script>
+<script src="js/frame-manifest.js"></script>
+<script src="js/game.js"></script>
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#111; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  #canvas { display:block; background:#fff; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script src="js/bootstrap.js"></script>
+</body>
+</html>
